@@ -19,3 +19,34 @@ Reflection
 - Encapsulation prevented bugs by making sure grid stays private inside Board.java. This means that no other class could directly change certain cells. It made sure that all moves go to place(move) where the cell is checked if it's empty or filled.
 - Inheritance is used because we have two different players, the human and the AI player. They both have the same role which is making a move and placing their mark on the board, but they have different means of doing so. The player class makes sure that both of them at least implements the "move" method, so that in their individual classes could we could implement a different method.
 -  If the board increased to a 5x5 and you have to win in 4 in a row, then I would have to increase the grid size by changing the "size" int from 3 to 5 in Board.java. I would also have to add additional logic in the getWinner() method to find 4 consecutive marks.
+
++------------------+                     +------------------+
+|     Game         |-------------------->|      Board       |
+| - playerX:Player |                     | - grid: Mark[][] |
+| - playerO:Player |                     | + place(Move):boolean
+| + play(): void   |                     | + getWinner():Mark
++------------------+                     +------------------+
+          |                                        |
+          |                                        |
+          |                                        v
+          |                               +------------------+
+                                          |      Move        |
+          |                               | - row:int        |
+                                          | - col:int        |
+          |                               | - mark:Mark      |
+          |                               | + toString()     |
+          |                               +------------------+
+          v
++------------------------+
+|   Player               |
+| + mark: Mark           |
+| + nextMove(Board):Move |
++------------------------+
+    |            |
+    |            |
+   |             |
++--------+   +-------------+
+| Human  |   | RandomAI    |
+|Player  |   |  Player     |
++--------+   +-------------+
+
