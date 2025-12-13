@@ -5,7 +5,8 @@ public enum Mark {
     O,
     EMPTY;
 
-    @Overridepublic String toString() {
+    @Override
+    public String toString() {
         if (this == EMPTY) return " ";
         return name();
     }

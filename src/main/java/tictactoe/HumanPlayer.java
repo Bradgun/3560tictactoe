@@ -12,7 +12,7 @@ public class HumanPlayer extends Player {
     public Move nextMove(Board board) {
         while (true) {
             int row = view.askRow();
-            int col = view.askCol();
+            int col = view.askColumn();
 
             Move move = new Move(row, col, mark);
 

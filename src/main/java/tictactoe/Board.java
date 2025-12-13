@@ -12,7 +12,7 @@ public class Board {
     }
 
     //clear board
-    public void rest() {
+    public void reset() {
         for (int r = 0; r < size; r++) {
             for (int c = 0; c < size; c++) {
                 grid[r][c] = Mark.EMPTY;
@@ -54,7 +54,7 @@ public class Board {
 
         //checks columns
         for (int c = 0; c < size; c++) {
-            if (grid[c][0] != Mark.EMPTY && grid[c][0] == grid[c][1] && grid [c][1] == grid[c][2]) {
+            if (grid[c][0] != Mark.EMPTY && grid[0][c] == grid[1][c] && grid [1][c] == grid[2][c]) {
                 return grid[0][c];
             }
         }
@@ -64,7 +64,7 @@ public class Board {
             return grid[0][0];
         }
 
-        if (grid[0][2] != Mark.EMPTY && grid[c][2] == grid[1][1] && grid [1][1] == grid[2][0]) {
+        if (grid[0][2] != Mark.EMPTY && grid[0][2] == grid[1][1] && grid [1][1] == grid[2][0]) {
             return grid[0][2];
         }
 

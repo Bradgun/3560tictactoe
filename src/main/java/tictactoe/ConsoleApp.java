@@ -9,5 +9,6 @@ public class ConsoleApp {
         Player playerO = new RandomAIPlayer(Mark.O);
 
         Game game = new Game(playerX, playerO, view);
+        game.play();
     }
 }
